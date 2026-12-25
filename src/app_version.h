@@ -1,0 +1,7 @@
+#pragma once
+
+#define LDD_VERSION_MAJOR 0
+#define LDD_VERSION_MINOR 1
+#define LDD_VERSION_PATCH 0
+#define LDD_VERSION_ANSI "0.1.0"
+#define LDD_VERSION_WIDE L"0.1.0"
