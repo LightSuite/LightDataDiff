@@ -649,10 +649,11 @@ opciones que usa GitHub. El compilador fue el de Visual Studio 2022, como el de 
 | Copias alteradas | CI falla con una DLL ajena y con más de 400 KB. El ZIP no se crea con otra etiqueta, con más de 400 KB o si el programa falla su prueba |
 | Firma | Con un certificado y un servidor de hora de prueba, en este equipo |
 | Publicación | Con un `gh` simulado: crea solo un borrador, con el ZIP y su SHA-256, y se detiene si ya había uno |
-| Revisión de un agente Opus 5.6 que no escribió los cambios | 9 hallazgos, ninguno impide publicar. El principal: el README no decía que de cada libro se compara una sola hoja. Corregidos 7; quedan 2 menores: las pruebas heredan las variables del certificado, y en PowerShell 5.1 un código de salida podría llegar vacío, lo que daría una falla falsa y nunca un acierto falso |
+| Revisión de un agente Opus 5.6 que no escribió los cambios | 9 hallazgos, ninguno impide publicar. El principal: el README no decía que de cada libro se compara una sola hoja. Corregidos 8; queda 1 menor: las pruebas heredan las variables del certificado |
+| Primera ejecución en GitHub | Compiló y pasó los casos, pero falló la prueba del programa: `Start-Process` perdió el código de salida de un programa que terminó muy rápido. Era uno de los hallazgos de la revisión. Reproducido en este equipo y corregido en `test-exe.ps1` |
 
-Sin probar hasta que exista el repositorio: la ejecución en GitHub, la descarga que deja CI, la procedencia y
-un certificado real. Tampoco se probó en un disco ReFS.
+Sin probar todavía: una ejecución completa en GitHub, la descarga que deja CI, la procedencia y un
+certificado real. Tampoco se probó en un disco ReFS.
 
 ---
 

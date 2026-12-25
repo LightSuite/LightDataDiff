@@ -10,10 +10,14 @@ function Save([string]$name, [string]$text) {
     [IO.File]::WriteAllText((Join-Path $dir $name), $text)
 }
 function Run([string[]]$arguments) {
-    $quoted = $arguments | ForEach-Object { '"' + $_ + '"' }
-    $p = Start-Process $exe -ArgumentList $quoted -WorkingDirectory $dir -PassThru -WindowStyle Hidden -RedirectStandardError (Join-Path $dir 'stderr.txt')
-    # -Wait takes half a second more each time. Without asking for the handle there is no exit code.
-    $p.Handle | Out-Null
+    # Start-Process loses the exit code of a program that ends before anyone asks for it.
+    $start = New-Object Diagnostics.ProcessStartInfo $Exe, (($arguments | ForEach-Object { '"' + $_ + '"' }) -join ' ')
+    $start.WorkingDirectory = $dir
+    $start.UseShellExecute = $false
+    $start.RedirectStandardError = $true
+    $start.StandardErrorEncoding = [Text.Encoding]::UTF8
+    $p = [Diagnostics.Process]::Start($start)
+    Save 'stderr.txt' $p.StandardError.ReadToEnd()
     $p.WaitForExit()
     $p.ExitCode
 }
