@@ -16,6 +16,7 @@
 </p>
 <p align="center">
   <a href="#features">Features</a> ·
+  <a href="#how-it-compares">How it compares</a> ·
   <a href="#download">Download</a> ·
   <a href="#how-to-use-it">How to use it</a> ·
   <a href="#command-line">Command line</a> ·
@@ -58,6 +59,22 @@ Drop last month's price list and this month's. LightDataDiff matches the rows by
 - No network code, telemetry or updates. Your files never leave the computer.
 - Files are only read, even while Excel has them open.
 - Only the language, the theme and the window position are saved, in `%APPDATA%\LightDataDiff\config.ini`.
+
+## How it compares
+
+The same CSV files in LightDataDiff and in the table view of [WinMerge](https://winmerge.org/), which also edits and merges files, and compares text, folders and images:
+
+| | LightDataDiff 0.1.0 | WinMerge 2.16.60 |
+| --- | --- | --- |
+| How rows are matched | By key columns | As lines of text, in order |
+| 100,000 rows with 900 changes, same order | Finds the 900 | Finds the 900 |
+| The same rows in another order | Finds the 900 | Marks 99 % of the rows as different |
+| 1,000,000 rows (141 MB), until the result is on screen | 0.2 seconds | 2.2 seconds |
+| Memory in use with them | 185 MB | 471 MB, with a peak of 652 MB |
+| Memory in use with no files open | 19 MB | 26 MB |
+| Size of the program | 0.4 MB | 81 MB |
+
+<sub>Median of 5 runs in December 2026, on the same computer as above. Files of 10 columns, and the portable x64 WinMerge with its default options. Workbooks were not measured. Memory in use includes the Windows libraries shared with other programs; the 7 MB above are only what the app takes for itself.</sub>
 
 ## Download
 
