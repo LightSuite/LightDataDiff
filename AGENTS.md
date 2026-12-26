@@ -97,3 +97,14 @@ The program does not wait in a console: use `Start-Process -Wait -PassThru` to g
   Actions are pinned by commit.
 - What `README.md` says must be true in the code. If an option, a limit or a shortcut changes, change it there too.
 - Never commit, push, tag or publish unless the user asks.
+
+## Agent-driven Windows UI QA (elevated end-to-end, always)
+
+Follow the global canonical method (`Agent-driven Windows UI QA` in the
+user-level AGENTS.md) in every test situation: criteria before the run,
+negative controls, condition waits, validated `PrintWindow` captures,
+deterministic final-state asserts (output images/files/hashes, logs) to a
+numbered log, cleanup asserted. If a surface ever runs elevated, drive and
+capture it only from a same-integrity elevated helper (medium-integrity
+clicks on elevated windows are dropped by UIPI) and declare UAC approvals;
+record blocked steps as `BLOCKED`, never `PASS`.
